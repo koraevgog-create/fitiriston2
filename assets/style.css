@@ -89,3 +89,23 @@ h1 em{font-style:italic}
 
 /* V8: Fitness Lab */
 .lab-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}.lab-panel{border:1px solid #63362c;border-radius:18px;padding:clamp(20px,3vw,36px);background:radial-gradient(ellipse at 100% 0%,#4b1b1544,transparent 55%),#141414;min-width:0}.lab-panel h3{margin:12px 0 18px;font-size:clamp(24px,2.4vw,36px);font-style:italic}.lab-panel fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}.lab-panel legend{font-weight:600;margin-bottom:10px}.lab-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lab-options label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #51423d;border-radius:9px;background:#1c1c1c;cursor:pointer}.lab-options label:has(input:checked){border-color:#ff5438;background:#39201b}.lab-options input{width:auto;accent-color:#ff5637}.lab-panel select{margin:8px 0 10px;border-radius:8px}.lab-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}.lab-results>div{padding:12px 10px;border-left:2px solid #ff5835;background:#1d1b1b}.lab-results strong{font-size:clamp(17px,2vw,29px);line-height:1.2;display:block;color:#ff9b55}.lab-results small{display:block;color:#ccc;font-size:12px;margin-top:8px}.lab-panel>a{width:100%}.lab-bar-row{display:flex;justify-content:space-between;gap:12px;margin:22px 0 8px}.lab-bar{height:10px;background:#303030;border-radius:8px;overflow:hidden}.lab-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff252b,#ff9a24);border-radius:8px}.lab-saving{display:flex;flex-direction:column;margin:26px 0;padding:16px;border:1px solid #643326;border-radius:9px}.lab-saving strong{font-size:40px;color:#ff8f46;font-weight:900;line-height:1.2}.lab-saving span{color:#ccc}.footer-info p{margin:0}.footer-info a:hover{color:#ff864d}@media(min-width:961px){nav{gap:clamp(9px,1.3vw,22px)}}@media(max-width:800px){.lab-grid{grid-template-columns:1fr}}@media(max-width:400px){.lab-results{gap:5px}.lab-results>div{padding:10px 6px}.lab-results small{font-size:10px}.lab-results strong{font-size:16px}}
+
+/* V9 — dedicated landing pages */
+.service-directory{padding-top:32px!important;padding-bottom:32px!important}
+.related-services{display:flex;flex-wrap:wrap;gap:12px}
+.related-services a{display:inline-flex;align-items:center;padding:12px 18px;border:1px solid #55332d;border-radius:8px;background:#191615;font-weight:600;transition:background .2s,border-color .2s}
+.related-services a:hover{background:#39201b;border-color:#ff5438;color:#fff}
+.service-page header{justify-content:space-between}
+.service-page header>.btn{display:inline-flex}
+.breadcrumbs{max-width:1400px;margin:auto;padding:20px 5vw;color:#b9b9b9;font-size:13px}
+.breadcrumbs a{color:#ff9367}
+.service-page main>.service-hero{max-width:1400px;min-height:clamp(360px,35vw,550px);display:flex;align-items:center;position:relative;isolation:isolate;border-radius:16px;overflow:hidden;padding:clamp(30px,5vw,75px);margin:0 auto;background:linear-gradient(90deg,#090909f5,#090909b0 45%,#09090930 100%),linear-gradient(0deg,#090909b0,transparent 50%),var(--image) center 30%/cover}
+.service-hero>div{max-width:740px}
+.service-hero h1{font-size:clamp(42px,5.5vw,84px);text-transform:uppercase;white-space:normal;margin:20px 0;line-height:1.04}
+.service-hero .lead{max-width:600px;font-size:clamp(17px,1.5vw,22px);line-height:1.5;margin:0 0 25px}
+.service-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-detail-grid article h3{margin:0;line-height:1.35}
+.service-page .price-grid .price{margin:15px 0 24px}
+@media(min-width:961px){.service-page .service-hero .eyebrow{font-size:13px}.service-page .service-hero h1{transform:none}}
+@media(max-width:800px){.service-page main>.service-hero{margin:0 4vw;min-height:390px}.service-detail-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.service-page header>.btn{font-size:12px;padding:8px 12px}.service-page main>.service-hero{padding:25px;background:linear-gradient(0deg,#090909f5,#09090945),var(--image) center/cover;align-items:flex-end}.service-hero h1{font-size:clamp(32px,8vw,48px)}.related-services a{font-size:13px;padding:10px 12px}.service-page footer{padding-bottom:30px}}
