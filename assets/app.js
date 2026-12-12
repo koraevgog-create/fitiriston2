@@ -23,3 +23,6 @@ const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});let plan='
 function render(){const frequency=Number(document.querySelector('input[name="lab-frequency"]:checked').value);const sessions=frequency*4,cost=frequency===2?9900:13200;count.textContent=String(sessions);hours.textContent=format.format(sessions*Number(minutes.value)/60)+' ч';price.textContent=format.format(cost)+' ₽';plan=frequency===2?'8 тренировок — 9 900 ₽':'12 тренировок — 13 200 ₽'}
 document.querySelectorAll('input[name="lab-frequency"]').forEach(el=>el.addEventListener('change',render));minutes.addEventListener('change',render);apply.addEventListener('click',()=>{document.getElementById('plan').value=plan});render();
 })();
+
+/* V9: safely preselect goal and membership from service pages */
+(()=>{const params=new URLSearchParams(location.search),goal=document.getElementById('goal'),plan=document.getElementById('plan');const value=params.get('goal');if(value&&Array.from(goal.options).some(o=>o.value===value))goal.value=value;const plans={'8':'8 тренировок — 9 900 ₽','12':'12 тренировок — 13 200 ₽'};const selected=plans[params.get('plan')];if(selected&&Array.from(plan.options).some(o=>o.value===selected))plan.value=selected;})();
