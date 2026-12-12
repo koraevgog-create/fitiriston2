@@ -14,3 +14,12 @@ next.addEventListener('click',()=>{if(!answers[step])return;if(step<2){step++;re
 const copy=$('copy-draft');$('request').addEventListener('submit',()=>{copy.hidden=false});copy.addEventListener('click',async()=>{const draft=$('draft');try{await navigator.clipboard.writeText(draft.value);$('status').textContent='Сообщение скопировано. Отправьте его тренеру через доступный контакт.'}catch{draft.focus();draft.select();$('status').textContent='Текст выделен. Скопируйте его вручную.'}});
 const meter=document.querySelector('.scroll-meter');let pending=false;function paint(){const max=document.documentElement.scrollHeight-innerHeight;meter.style.transform='scaleX('+Math.min(1,Math.max(0,max>0?scrollY/max:0))+')';pending=false}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint();
 })();
+
+/* V8: local-only training planner */
+(()=>{
+const count=document.getElementById('lab-count'),hours=document.getElementById('lab-hours'),price=document.getElementById('lab-price'),minutes=document.getElementById('lab-minutes'),apply=document.getElementById('lab-apply');
+if(!count||!hours||!price||!minutes||!apply)return;
+const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});let plan='';
+function render(){const frequency=Number(document.querySelector('input[name="lab-frequency"]:checked').value);const sessions=frequency*4,cost=frequency===2?9900:13200;count.textContent=String(sessions);hours.textContent=format.format(sessions*Number(minutes.value)/60)+' ч';price.textContent=format.format(cost)+' ₽';plan=frequency===2?'8 тренировок — 9 900 ₽':'12 тренировок — 13 200 ₽'}
+document.querySelectorAll('input[name="lab-frequency"]').forEach(el=>el.addEventListener('change',render));minutes.addEventListener('change',render);apply.addEventListener('click',()=>{document.getElementById('plan').value=plan});render();
+})();
